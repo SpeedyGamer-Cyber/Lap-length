@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lap length calculation (EC2)</title>
+  <meta name="description" content="Web app for EN 1992-1-1 lap length estimation with detailed calculations." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="LR logo" class="logo" />
+        <h1>Lap length calculation (EC2)</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn ghost" aria-label="Toggle dark/light theme" title="Dark/Light">🌗</button>
+        <button id="printBtn" class="btn ghost" aria-label="Print" title="Print">🖨️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Inputs</h2>
+
+      <div class="inputs-grid-2rows">
+        <!-- Numeric fieldset -->
+        <fieldset class="fieldset">
+          <legend>General numeric inputs</legend>
+          <div class="grid-2">
+            <div class="field"><label for="phiInput">ϕ — Bar diameter (mm)</label><input id="phiInput" type="number" min="4" step="0.1" placeholder="e.g., 20" /><div class="hint">Used for the “Summary” and the user‑specified row in the results table.</div></div>
+            <div class="field"><label for="sigmaSd">σ<sub>sd</sub> — Design stress (MPa)</label><input id="sigmaSd" type="number" step="0.1" placeholder="e.g., 435 (tension + / compression −)" /></div>
+            <div class="field"><label for="fck">f<sub>ck</sub> — Concrete strength (MPa)</label><input id="fck" type="number" step="1" placeholder="e.g., 30" /></div>
+            <div class="field"><label for="fyk">f<sub>yk</sub> — Steel yield (MPa)</label><input id="fyk" type="number" step="1" placeholder="e.g., 500" /></div>
+            <div class="field"><label for="gammaC">γ<sub>c</sub> — Concrete partial factor</label><input id="gammaC" type="number" step="0.01" placeholder="e.g., 1.50" /></div>
+            <div class="field"><label for="gammaS">γ<sub>s</sub> — Steel partial factor</label><input id="gammaS" type="number" step="0.01" placeholder="e.g., 1.15" /></div>
+            <div class="field"><label for="aSpacing">a — Bar spacing (mm)</label><input id="aSpacing" type="number" step="1" placeholder="e.g., 60" /></div>
+            <div class="field"><label for="cCover">c — Clear cover top/bottom (mm)</label><input id="cCover" type="number" step="1" placeholder="e.g., 30" /></div>
+            <div class="field"><label for="c1Cover">c<sub>1</sub> — Clear side cover (mm)</label><input id="c1Cover" type="number" step="1" placeholder="e.g., 35" /></div>
+            <div class="field"><label for="sumAst">ΣA<sub>st</sub> — Transverse reinforcement area (mm²)</label><input id="sumAst" type="number" step="1" placeholder="e.g., 200" /></div>
+            <div class="field"><label for="pressureP">p — Transverse pressure (MPa)</label><input id="pressureP" type="number" step="0.1" placeholder="0 if none" /></div>
+            <div class="field"><label for="rho1">ρ<sub>1</sub> — % lapped within 0.65·l<sub>0</sub> (%)</label><input id="rho1" type="number" min="0" max="100" step="1" placeholder="e.g., 25" /></div>
+          </div>
+          <div class="figure-inline">
+            <figure>
+              <img src="assets/cd-definition.png" alt="c_d definition" />
+              <figcaption>Effective cover c<sub>d</sub> reference (below a, c, c<sub>1</sub>). Straight: c<sub>d</sub>=min(a/2, c<sub>1</sub>, c); Bent/Hooked: c<sub>d</sub>=min(a/2, c<sub>1</sub>); Looped: c<sub>d</sub>=c.</figcaption>
+            </figure>
+          </div>
+        </fieldset>
+
+        <!-- Dropdown fieldset (no welded dropdown) -->
+        <fieldset class="fieldset">
+          <legend>Dropdown selections</legend>
+          <div class="grid-2">
+            <div class="field"><label for="bondCond">Bond condition</label><select id="bondCond"><option value="a">a) 45° ≤ α ≤ 90°</option><option value="b">b) h ≤ 250 mm</option><option value="c">c) 250 mm &lt; h ≤ 600 mm (above 250 mm from bottom)</option><option value="d">d) h &gt; 600 mm (top 300 mm)</option><option value="slip">Slip-form construction</option></select></div>
+            <div class="field"><label for="barForm">Bar form</label><select id="barForm"><option value="straight">Straight bars</option><option value="bent">Bent or hooked bars</option><option value="looped">Looped bars</option></select></div>
+            <div class="field"><label for="barPosition">Bar position vs transverse reinforcement</label><select id="barPosition"><option value="fully">Fully enclosed</option><option value="partial">Partially enclosed</option><option value="not">Bar not enclosed</option></select></div>
+            <div class="field"><label for="elementType">Structural element</label><select id="elementType"><option value="beam">Beam</option><option value="slab">Slab</option></select></div>
+          </div>
+          <div class="figure-inline">
+            <figure>
+              <img src="assets/bond-conditions.png" alt="Bond conditions" />
+              <figcaption>Bond conditions: a & b → Good (η₁=1.0); c & d and slip‑form → Poor (η₁=0.7).</figcaption>
+            </figure>
+          </div>
+          <div class="figure-inline">
+            <figure>
+              <img src="assets/k-values.png" alt="K values" />
+              <figcaption>K values for α₃: Fully enclosed = 0.1, Partially enclosed = 0.05, Not enclosed = 0.0.</figcaption>
+            </figure>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="actions"><button id="calcBtn" class="btn primary">Calculate</button></div>
+    </section>
+
+    <section class="card"><h2>Summary of Results (for the user‑specified ϕ)</h2><div id="summary" class="summary-grid"></div></section>
+
+    <section class="card"><h2>Results Table</h2>
+      <div class="table-wrap"><table id="resultsTable" class="table"><thead><tr><th>ϕ (mm)</th><th>η₂</th><th>f<sub>bd</sub> (MPa)</th><th>l<sub>b,rqd</sub> (mm)</th><th>α₁</th><th>α₂</th><th>α₃</th><th>α₅</th><th>α₆</th><th>l<sub>0,min</sub> (mm)</th><th>l<sub>0</sub> (mm)</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint">Click any row to view the detailed calculation for that diameter.</p>
+    </section>
+
+    <section class="card"><h2>Detailed Calculation</h2><div id="details" class="details"><div class="placeholder">Run a calculation, then click a row (or it will default to your user‑specified ϕ).</div></div></section>
+  </main>
+
+  <footer class="footer"><p>Formulas and factor limits per your EC2‑based brief (EN 1992‑1‑1 context).</p></footer>
+</body>
+</html>

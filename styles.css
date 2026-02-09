@@ -1,0 +1,52 @@
+
+:root { --bg:#0b0d12; --card:#11151d; --text:#e9eef6; --muted:#9fb0c6; --primary:#4ba3ff; --primary-2:#2c7ae0; --border:#203049; --accent:#22c55e; --danger:#ef4444; --shadow:0 6px 24px rgba(0,0,0,0.25);} 
+:root.light { --bg:#f6f8fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --primary-2:#1d4ed8; --border:#e2e8f0; --accent:#16a34a; --danger:#dc2626; --shadow:0 8px 24px rgba(15,23,42,0.08);} 
+*{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:system-ui,-apple-system, Segoe UI, Roboto, Inter, "Noto Sans", Arial, sans-serif;background:radial-gradient(1200px 800px at 10% -10%, rgba(59,130,246,0.12), transparent 60%),radial-gradient(1200px 800px at 110% -10%, rgba(34,197,94,0.10), transparent 60%),var(--bg);color:var(--text);line-height:1.55}
+
+.topbar{border-bottom:1px solid var(--border);background:linear-gradient(180deg, rgba(0,0,0,0.15), transparent), var(--card);position:sticky;top:0;z-index:10}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:36px;height:36px;object-fit:contain}.topbar h1{font-size:1.1rem;margin:0;font-weight:650;letter-spacing:0.2px}.topbar-actions{display:flex;gap:8px}
+
+.container{max-width:1200px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 14px 0;font-size:1.15rem}
+
+.inputs-grid-2rows{display:grid;gap:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+.fieldset{border:1px dashed var(--border);border-radius:12px;padding:12px}
+.fieldset legend{padding:0 8px;font-weight:600;color:var(--muted)}
+.field{display:grid;gap:6px;margin-bottom:4px}
+.field label{font-weight:600}
+.field input,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text)}
+.field input::placeholder{color:var(--muted)}
+.hint{font-size:0.9rem;color:var(--muted)}
+
+.figure-inline{margin-top:10px; display:flex; flex-direction:column; align-items:center;}
+.figure-inline figure{margin:0}
+.figure-inline img{height:auto; width:75%; max-width:525px; border-radius:8px; border:1px solid var(--border); display:block}
+.figure-inline figcaption{color:var(--muted);font-size:0.9rem;margin-top:6px}
+
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--border);background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;transition:transform .02s ease-in, background .2s}
+.btn:hover{background:var(--primary-2)}.btn:active{transform:translateY(1px)}.btn.ghost{background:transparent;color:var(--text)}.btn.primary{box-shadow:0 4px 10px rgba(37,99,235,.35)}
+
+.summary-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.summary-grid .chip{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:linear-gradient(180deg, rgba(255,255,255,0.04), transparent)}
+.chip .label{font-size:.9rem;color:var(--muted)}.chip .value{font-size:1.15rem;font-weight:700}
+
+.table-wrap{overflow:auto}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--border)}
+.table th{color:var(--muted);font-weight:700}
+.table td:first-child,.table th:first-child{text-align:center}
+.table tr:hover{background:rgba(37,99,235,0.08);cursor:pointer}
+.table .split-row td{background:rgba(148,163,184,0.08);font-weight:700;text-align:center}
+
+.details .placeholder{color:var(--muted)}
+.details .block{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.formula{color:var(--muted);font-family:ui-monospace,SF Mono,Menlo,Consolas,monospace}
+
+.footer{text-align:center;color:var(--muted);padding:24px 0 48px}
+@media print{.topbar,.actions{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border-color:#aaa}.table tr:hover{background:transparent}}
+@media(prefers-color-scheme: light){:root:not(.dark){color-scheme:light}}
